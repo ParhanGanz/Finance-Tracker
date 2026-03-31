@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker - Tabungan & Target</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav>
+        <div class="logo">💰 FinansialApp</div>
+        <a href="index.html" class="nav-link">Saldo</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="card fade-in" style="margin-bottom: 2rem;">
+        <h1>Tabungan & Target</h1>
+        <button id="addTargetBtn" class="btn">+ Tambah Target</button>
+      </div>
+
+      <div class="tabungan-grid">
+        <!-- Tabungan Uang -->
+        <div id="uangSection">
+          <div style="text-align: center; color: #aaa; padding: 3rem;">
+            Tabungan Uang
+          </div>
+        </div>
+
+        <!-- Barang / Keinginan -->
+        <div id="barangSection">
+          <div style="text-align: center; color: #aaa; padding: 3rem;">
+            Barang / Keinginan
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Target Modal -->
+  <div id="targetModal" class="modal">
+    <div class="modal-content fade-in">
+      <span class="close">&times;</span>
+      <h2>+ Tambah Target</h2>
+      <form id="targetForm">
+        <div class="form-group">
+          <label>Jenis</label>
+          <select id="targetType" required>
+            <option value="uang">Tabungan Uang</option>
+            <option value="barang">Barang / Keinginan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Target</label>
+          <input type="text" id="targetName" placeholder="Contoh: Dana liburan" required>
+        </div>
+        <div class="form-group">
+          <label>Target Nominal (Rp)</label>
+          <input type="number" id="targetAmount" min="0" step="1000" placeholder="0" required>
+        </div>
+        <button type="submit" class="btn">Simpan Target</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Nabung Modal -->
+  <div id="nabungModal" class="modal">
+    <div class="modal-content fade-in">
+      <span class="close">&times;</span>
+      <h2 id="nabungTargetName">Nabung</h2>
+      <form id="nabungForm">
+        <input type="hidden" id="nabungTargetId">
+        <div class="form-group">
+          <label>Jumlah Nabung (Rp)</label>
+          <input type="number" id="nabungAmount" min="0" step="1000" placeholder="0" required>
+        </div>
+        <button type="submit" class="btn">Nabung Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/tabungan.js"></script>
+</body>
+</html>
+

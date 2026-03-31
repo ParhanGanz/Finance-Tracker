@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker - Saldo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav>
+        <div class="logo">💰 FinansialApp</div>
+        <a href="tabungan.html" class="nav-link">Tabungan & Target</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Balance Card -->
+      <div class="card balance-card fade-in">
+        <h1>Total Saldo</h1>
+        <div class="balance-amount positive" id="balance">Rp 0</div>
+        <button id="addTransactionBtn" class="btn">+ Tambah Transaksi</button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <div class="card summary-card summary-income fade-in">
+          <h3>Pemasukan</h3>
+          <div class="summary-amount income" id="totalIncome">Rp 0</div>
+        </div>
+        <div class="card summary-card summary-expense fade-in">
+          <h3>Pengeluaran</h3>
+          <div class="summary-amount expense" id="totalExpense">Rp 0</div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="card fade-in">
+        <h2>Riwayat Transaksi</h2>
+        <div class="transaction-list" id="transactionsList">
+          <div style="text-align: center; color: #aaa; padding: 2rem;">
+            Belum ada transaksi
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Transaction Modal -->
+  <div id="transactionModal" class="modal">
+    <div class="modal-content fade-in">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>+ Tambah Transaksi</h2>
+      <form id="transactionForm">
+        <div class="form-group">
+          <label>Jenis</label>
+          <select id="type" required>
+            <option value="income">Pemasukan</option>
+            <option value="expense">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nominal (Rp)</label>
+          <input type="number" id="amount" min="0" step="1000" placeholder="0" required>
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input type="text" id="description" placeholder="Contoh: Gaji bulanan">
+        </div>
+        <button type="submit" class="btn" id="submitTransaction">Simpan Transaksi</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
